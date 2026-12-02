@@ -8,7 +8,7 @@ This section shows parameters by running `make config`.
 
 - `HASH`: Selection of hash algorithm to be used.
     - Default: SHA256
-    - Possible: SHA3/SHA256/SHA384
+    - Possible: SHA3/SHA256/SHA384/SM3
 
 - `MCUXSDK`: Enable when using NXP's MCUXpresso SDK.
     - Default: 1
@@ -116,6 +116,9 @@ This section shows parameters by running `make config`.
     - Default: 0
 
 - `ENCRYPT_WITH_CHACHA`: Enable firmware encryption using the ChaCha algorithm.
+    - Default: 0
+
+- `ENCRYPT_WITH_SM4`: Enable firmware encryption using SM4 (ShangMi) in counter mode. Requires the `lib/wolfsm` submodule.
     - Default: 0
 
 - `ARMORED`: Enable additional mitigations against fault-injection attacks, e.g. voltage and clock glitches, or EMFI.

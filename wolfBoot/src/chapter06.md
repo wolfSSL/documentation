@@ -124,6 +124,9 @@ file is in this format.
   * `--rsa4096` Use rsa4096 for signing the firmware. Assume that the given KEY.DER
 file is in this format.
 
+  * `--sm2` Use SM2 (ShangMi) for signing the firmware. Assume that the given
+KEY.DER file is in this format. See [ShangMi (SM2/SM3/SM4) Support](appendix15.md).
+
   * `--no-sign` Disable secure boot signature verification. No signature
     verification is performed in the bootloader, and the KEY.DER argument is
     ignored.
@@ -700,12 +703,17 @@ is Chacha20-256.
 AES-128 and AES-256 are also supported. AES is used in counter mode. AES-128 and AES-256 have a key length of 16 and 32 bytes
 respectively, and the IV size is 16 bytes long in both cases.
 
+SM4 (ShangMi, GB/T 32907) is supported in counter mode as well, with a 16-byte
+key and a 16-byte IV, using the wolfSM implementation (see
+[ShangMi (SM2/SM3/SM4) Support](appendix15.md)).
+
 ### Example usage
 
 To compile wolfBoot with encryption support, use the option `ENCRYPT=1`.
 
 By default, this also selects `ENCRYPT_WITH_CHACHA=1`. To use AES encryption instead,
-select `ENCRYPT_WITH_AES128=1` or `ENCRYPT_WITH_AES256=1`.
+select `ENCRYPT_WITH_AES128=1` or `ENCRYPT_WITH_AES256=1`. For SM4-CTR, select
+`ENCRYPT_WITH_SM4=1` (requires the `lib/wolfsm` submodule).
 
 
 ### Signing and encrypting the update bundle with ChaCha20-256

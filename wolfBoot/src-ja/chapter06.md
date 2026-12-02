@@ -144,6 +144,7 @@ sign[.py] [OPTIONS] IMAGE.BIN KEY.DER VERSION
   * --rsa2048  rsa2048アルゴリズムを署名に使用する。KEY.DERファイルはこの鍵フォーマットであることを期待している
   * --rsa3072  rsa3072アルゴリズムを署名に使用する。KEY.DERファイルはこの鍵フォーマットであることを期待している
   * --rsa4096  rsa4096アルゴリズムを署名に使用する。KEY.DERファイルはこの鍵フォーマットであることを期待している
+  * --sm2      SM2(ShangMi)アルゴリズムを署名に使用する。KEY.DERファイルはこの鍵フォーマットであることを期待している。[ShangMi (SM2/SM3/SM4) サポート](appendix15.md)を参照
   * --no-sign  セキュアブートで署名検証を使用しない。KEY.DER引数は無視される
 
 
@@ -833,6 +834,8 @@ int wolfBoot_erase_encrypt_key(void);
 
 
 外部パーティションでデータを暗号化および復号化するために使用されるデフォルトのアルゴリズムはChacha20-256です。AES-128、AES-256オプションも利用可能で、`ENCRYPT_WITH_AES128=1`または`ENCRYPT_WITH_AES256=1`を使用して選択できます。
+
+SM4(ShangMi、GB/T 32907)もカウンターモードでサポートしています。鍵は16バイト、IVは16バイトで、wolfSMの実装を使用します。`ENCRYPT_WITH_SM4=1`で選択します(`lib/wolfsm`サブモジュールが必要です)。[ShangMi (SM2/SM3/SM4) サポート](appendix15.md)を参照してください。
 
 
 
