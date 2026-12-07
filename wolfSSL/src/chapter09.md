@@ -47,7 +47,9 @@ In addition to header file location changes, the release of wolfSSL 2.0.0 RC3 cr
 
 ## Thread Safety
 
-wolfSSL (formerly CyaSSL) is thread safe by design. Multiple threads can enter the library simultaneously without creating conflicts because wolfSSL avoids global data, static data, and the sharing of objects. The user must still take care to avoid potential problems in some areas.
+wolfSSL (formerly CyaSSL) is designed to be used from multiple threads. Multiple threads can enter the library simultaneously without creating conflicts as long as each thread uses its own objects. Some state is shared, such as the session cache and objects that are reference counted and shared between connections (for example a `WOLFSSL_CTX` and its certificate store). Refer to the API documentation for how to interact with shared state safely.
+
+If your application concurrently accesses shared wolfSSL objects from multiple threads, assume it is unsafe unless this manual or the API reference explicitly says otherwise. When your application is multithreaded pay special attention to getters and setters on shared objects, any APIs that push to or pop from shared lists, and initializers and frees. These are examples of APIs that require the user to serialize unless otherwise stated.
 
 1. A client may share a WOLFSSL object across multiple threads but access must be synchronized, i.e., trying to read/write at the same time from two different threads with the same SSL pointer is not supported. To read in one thread and write in another, build wolfSSL with `--enable-writedup` and use `wolfSSL_write_dup()` to create a write-only `WOLFSSL` object.
 
@@ -55,7 +57,7 @@ wolfSSL (formerly CyaSSL) is thread safe by design. Multiple threads can enter t
 
 2. Besides sharing WOLFSSL pointers, users must also take care to completely initialize a `WOLFSSL_CTX` before passing the structure to [`wolfSSL_new()`](group__Setup.md#function-wolfssl_new). The same `WOLFSSL_CTX` can create multiple `WOLFSSL` structs. Many settings are copied into the `WOLFSSL` object by [`wolfSSL_new()`](group__Setup.md#function-wolfssl_new), but the object also keeps a reference to its `WOLFSSL_CTX` and reads some items from it at use time, for example the certificate manager (trusted CAs, CRL and OCSP) and the public key callbacks. Changes to the `WOLFSSL_CTX` after `wolfSSL_new()` (or simultaneous changes) may therefore affect existing objects, so do not modify a `WOLFSSL_CTX` while it is in use by other threads.
 
-    Again, multiple threads should synchronize writing access to a `WOLFSSL_CTX` and it is advised that a single thread initialize the `WOLFSSL_CTX` to avoid the synchronization and update problem described above.
+    Again, multiple threads should synchronize writing access to a `WOLFSSL_CTX` and it is advised that a single thread initialize the `WOLFSSL_CTX` to avoid the synchronization problems described above.
 
 3. Some optimizations allocate memory on a per thread basis. If fixed point ECC cache is enabled (`FP_ECC`), then threads should release the cached buffers using `wc_ecc_fp_free()` before the thread exits.
 
