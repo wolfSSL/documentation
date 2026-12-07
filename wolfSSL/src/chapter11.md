@@ -270,7 +270,7 @@ EchoServer:
 * [`wolfSSLv23_server_method();`](group__Setup.md#function-wolfsslv23_server_method) - Accept the highest version both sides support (TLS 1.3 or TLS 1.2 in a default build)
 * `wolfTLS_server_method();` - Same as `wolfSSLv23_server_method()`
 * [`wolfDTLSv1_server_method();`](group__Setup.md#function-wolfdtlsv1_server_method) - DTLS 1.0 (`--enable-oldtls`)
-* [`wolfDTLSv1_2_server_method();`](group__Setup.md#function-wolfdtlsv1_2_server_method) - DTLS 1.2
+* [`wolfDTLSv1_2_server_method();`](ssl_8h.md#function-wolfdtlsv1_2_server_method) - DTLS 1.2
 * [`wolfDTLSv1_3_server_method();`](group__Setup.md#function-wolfdtlsv1_3_server_method) - DTLS 1.3
 * [`wolfDTLS_server_method();`](group__Setup.md#function-wolfdtls_server_method) - Accept the highest DTLS version both sides support
 
