@@ -11,8 +11,9 @@
 -- strips removed. A doxybook2 "#file-" link is also tried without the
 -- prefix, since the file heading is just the file name. A link that still
 -- has no target, or matches more than one, is replaced by its text so the
--- PDF has no dead links. Set PDF_LINKS_REPORT=1 to list the rewritten and
--- removed links on stderr.
+-- PDF has no dead links. Set PDF_LINKS_REPORT=1 to list on stderr the links
+-- whose anchor was changed and the links that were removed. A link that only
+-- loses its "file.md" prefix is not listed, since its anchor already matches.
 
 local report = os.getenv('PDF_LINKS_REPORT') == '1'
 
