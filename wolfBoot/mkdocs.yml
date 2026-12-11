@@ -26,6 +26,7 @@ nav:
     - "L. wolfCrypt in TrustZone-M secure domain": appendix12.md
     - "M. wolfBoot TPM support": appendix13.md
     - "N. wolfBoot Configuration Options": appendix14.md
+    - "O. ShangMi (SM2/SM3/SM4) Support": appendix15.md
 theme:
   name: null
   custom_dir: ../mkdocs-material/material
