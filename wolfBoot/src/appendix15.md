@@ -9,9 +9,9 @@ national standard (ShangMi) algorithms:
 | SM3       | GB/T 32905   | Image, header and public key digest          | `HASH=SM3`                     |
 | SM4       | GB/T 32907   | Update image encryption (CTR mode)           | `ENCRYPT=1 ENCRYPT_WITH_SM4=1` |
 
-The three options are independent: SM2 can be used with any image hash
-(`HASH=SHA256`, `SHA384`, `SHA3`, `SM3`), SM3 with any signature algorithm,
-and SM4 with any signature/hash combination.
+SM2 can be used with any image hash (`HASH=SHA256`, `SHA384`, `SHA3`,
+`SM3`). SM3 is not supported with RSA signing, including a secondary RSA
+signature. SM4 can be used with any supported signature/hash combination.
 
 ## Prerequisites: wolfSM
 
@@ -132,13 +132,9 @@ id-ecPublicKey / SM2 curve) first.
 
 ## Current limitations
 
-- `keygen --sm2 -i <pubkey>` (importing an existing SM2 public key into the
-  keystore) is not supported yet: the key is not recognized and an empty slot
-  is written. The signing key pair has to be generated with `keygen --sm2`.
-- For the same reason, the binary keystore `keystore.der` written by `keygen`
-  holds an empty SM2 slot; the generated `src/keystore.c` is correct.
-- Delta updates (`DELTA_UPDATES=1`) are not supported with `HASH=SM3`.
-- Disk updates with encryption (`update_disk.c`) do not support SM4.
+- `HASH=SM3` is not supported with `WOLFCRYPT_TZ_PSA`.
+- `SIGN=SM2` is not supported with `WOLFBOOT_TPM_VERIFY` or
+  `WOLFBOOT_TPM_SEAL`.
 
 ## SM4 encrypted updates
 
