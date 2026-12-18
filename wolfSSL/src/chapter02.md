@@ -1134,6 +1134,10 @@ Stores pointers to issuer name components, their lengths and encodings for effic
 
 Calls the certificate verify callback for all certificates in the chain, not just the peer certificate.
 
+#### WOLFSSL_CA_NO_SELF_SIG_VERIFY
+
+Speeds up loading trusted CA certificates, such as a system trust store. When a self-issued CA certificate is loaded as trusted, wolfSSL verifies its signature against its own key to decide whether it is self-signed (a trust anchor). With this macro, a self-issued trusted CA that has no Authority Key Identifier extension, and whose Key Usage, if present, allows keyCertSign, is taken as self-signed without that check, as OpenSSL does. This makes loading a large CA bundle much faster, which helps applications that create a `WOLFSSL_CTX` per connection and load the system CAs into each one. Certificates received from a peer are not affected. As a trade-off, a key-rollover CA without an AKID that the application loads as trusted becomes a trust anchor, so the name constraints of the CA above it no longer apply to the certificates it issues. Disabled by default.
+
 #### WOLFSSL_LOCAL_X509_STORE
 
 Uses a local X509 certificate store per SSL context instead of a global one. Provides better isolation between contexts.
