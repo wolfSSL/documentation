@@ -2437,6 +2437,14 @@ Groups the early data message with the ClientHello when sending. Reduces the num
 
 Verifies the ECC signature after signing to detect fault injection attacks. Useful in environments where hardware fault attacks are a concern.
 
+#### WC_MLKEM_FAULT_HARDEN
+
+Hardens ML-KEM against fault injection. Key generation checks that the public matrix seed rho and the secret noise seed sigma were split correctly. Key generation, including expanding an imported seed, and encapsulation reject a noise polynomial that is zero or has a coefficient outside -3 to 3, which a skipped sampler can leave. They also reject two noise polynomials that start with the same coefficients, which a faulted SHAKE-256 nonce makes (CERT VU#234332). The first 64 coefficients are compared, so a fault-free call fails with a chance below 2^-110. Key generation built with `WOLFSSL_MLKEM_MAKEKEY_SMALL_MEM` and encapsulation built with `WOLFSSL_MLKEM_ENCAPSULATE_SMALL_MEM` compare 32, for about 2^-55; `--enable-mlkem=nonblock` sets both, as does the Zephyr module on targets without ML-KEM assembly. Decapsulation skips the noise checks, as an error there would act as a plaintext-checking oracle. Operations done by a crypto callback device are not checked. A detected fault returns `BAD_COND_E`. Set by [`--enable-faultharden`](#--enable-faultharden) or the CMake option `WOLFSSL_FAULTHARDEN`.
+
+#### WC_MLDSA_FAULT_HARDEN
+
+Hardens ML-DSA against fault injection. Key generation, including expanding an imported seed, rejects an encoded private-key polynomial of s1 or s2 whose first 32 bytes are all zero or equal those of another. A skipped encode leaves them zero, and a faulted SHAKE-256 nonce makes them repeat (CERT VU#234332). Signing rejects a polynomial of the mask y that is zero or starts with the same 4 coefficients as another. A fault-free call fails these checks with a chance below 2^-64. Some signing paths also check their working pointers for faults. Operations done by a crypto callback device are not checked. A detected fault returns `BAD_COND_E`. Set by [`--enable-faultharden`](#--enable-faultharden) or the CMake option `WOLFSSL_FAULTHARDEN`.
+
 
 #### WOLFSSL_CIPHER_INTERNALNAME
 
@@ -4470,7 +4478,7 @@ Enable the TLS requirements of RFC 9325 (defines `WOLFSSL_HARDEN_TLS`). Off by d
 
 ### `--enable-faultharden`
 
-Enable fault injection hardening, for example checking a TLS ECC signature after it is made and adding redundant checks to signature verification (defines `WOLFSSL_CHECK_SIG_FAULTS`, `WOLFSSL_CHECK_VER_FAULTS`, `WC_SHA3_FAULT_HARDEN`, `WC_MLKEM_FAULT_HARDEN` and `WC_MLDSA_FAULT_HARDEN`). Off by default.
+Enable fault injection hardening, for example checking a TLS ECC signature after it is made, adding redundant checks to signature verification and rejecting faulted ML-KEM and ML-DSA secret polynomials (defines [`WOLFSSL_CHECK_SIG_FAULTS`](#wolfssl_check_sig_faults), `WOLFSSL_CHECK_VER_FAULTS`, [`WC_SHA3_FAULT_HARDEN`](#wc_sha3_fault_harden), [`WC_MLKEM_FAULT_HARDEN`](#wc_mlkem_fault_harden), [`WC_MLDSA_FAULT_HARDEN`](#wc_mldsa_fault_harden) and `WOLFSSL_EDDSA_CHECK_PRIV_ON_SIGN`). Off by default.
 
 ### `--enable-compileharden`
 
